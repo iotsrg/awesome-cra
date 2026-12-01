@@ -34,8 +34,9 @@ The CRA sets mandatory cybersecurity requirements for **products with digital el
 | 10 Dec 2024 | Regulation entered into force |
 | 27 Jul 2026 | Commission published practical implementation guidance |
 | 11 Jun 2026 | Conformity assessment bodies notification provisions apply |
-| 11 Sep 2026 | Reporting obligations (Article 14) apply - actively exploited vulns and severe incidents |
-| 11 Dec 2027 | Full application - all essential requirements, CE marking, conformity assessment |
+| 11 Sep 2026 | Reporting obligations (Article 14) apply; ENISA Single Reporting Platform goes live |
+| 17 Nov 2026 | Commission guidance on applying the CRA published in the Official Journal (C/2026/6013) |
+| 11 Dec 2027 | Full application - all essential requirements, CE marking, conformity assessment; open-source steward reporting (Art 24(3)) applies |
 
 ## Primary Sources
 
@@ -44,6 +45,7 @@ The CRA sets mandatory cybersecurity requirements for **products with digital el
 
 ## Official Guidance
 
+- [Commission guidance on applying the CRA (OJ C/2026/6013)](https://eur-lex.europa.eu/eli/C/2026/6013) - official application guidance, published in the Official Journal 17 November 2026.
 - [Commission practical implementation guidance](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) - published 27 July 2026 to help manufacturers, developers, and businesses meet their CRA obligations.
 - [CRA Summary](https://digital-strategy.ec.europa.eu/en/policies/cra-summary) - official plain-language summary of scope and obligations.
 - [European Commission - CRA FAQ](https://digital-strategy.ec.europa.eu/en/faqs/cyber-resilience-act-faqs) - clarifications on scope, actors, and obligations.
@@ -53,7 +55,7 @@ The CRA sets mandatory cybersecurity requirements for **products with digital el
 
 The Commission issued **Standardisation Request M/606**, accepted by CEN, CENELEC, and ETSI, covering **41 harmonised standards** targeted for delivery around Q3 2026. Applying a harmonised standard (once cited in the Official Journal) gives a presumption of conformity with the mapped Annex I requirements.
 
-**Status (as of mid-2026):** no CRA harmonised standard is yet ratified as an EN or cited in the Official Journal. Several EN 40000 drafts have passed public enquiry; the first citations are expected in the second half of 2026. Until then, conformity must be demonstrated against Annex I directly. Verify the current state before relying on any specific standard.
+**Status (as of late 2026):** EN 40000-1-1 (vocabulary) and EN 40000-1-2 (principles) reached CEN-CENELEC formal approval around October 2026, with ratification scheduled for 2 November 2026. EN 40000-1-3 (vulnerability handling, Annex I Part II) remains a draft (prEN) with a shifted deadline. No CRA harmonised standard is yet cited in the Official Journal, so none yet gives a presumption of conformity; conformity must still be demonstrated against Annex I directly. Verify the current Official Journal citations before relying on any specific standard.
 
 - [CEN-CENELEC JTC 13](https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/cybersecurity-and-data-protection/) - the technical committee developing the horizontal **EN 40000 series** (WG9) mapped to CRA Annex I.
 - [Standardisation Request accepted (CEN-CENELEC news)](https://www.cencenelec.eu/news-events/news/2025/newsletter/ots-62-cra/) - announcement that CEN, CENELEC, and ETSI accepted M/606.
@@ -158,11 +160,13 @@ Article 14 requires manufacturers to notify the relevant national CSIRT and ENIS
 
 The clock is the manufacturer's and starts on awareness - which a researcher's report can create.
 
-Reports go to the **ENISA Single Reporting Platform (SRP)** - one submission, routed simultaneously to the national CSIRT coordinator and ENISA. The 24-hour early warning only needs an indication of active exploitation and the affected Member States; technical detail follows in the 72-hour notification.
+Reports go to the **ENISA Single Reporting Platform (SRP)**, live since **11 September 2026** at `portal.cra-srp.enisa.europa.eu`. One submission is routed to the coordinating national CSIRT, passed to CSIRTs in other affected Member States, and made available to ENISA at the same time. The 24-hour early warning only needs an indication of active exploitation and the affected Member States; technical detail follows in the 72-hour notification. Voluntary reporting (Article 15) is planned for a later phase.
 
 **Voluntary reporting (relevant to researchers):** any person - not only manufacturers - may voluntarily notify a vulnerability, cyber threat, incident, or near miss. Voluntary reporting adds no new obligations to the notifier.
 
-- [ENISA Single Reporting Platform (SRP)](https://www.enisa.europa.eu/topics/product-security-and-certification/single-reporting-platform-srp) - official platform page.
+- [ENISA - SRP launched](https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched) - launch announcement, 11 September 2026.
+- [ENISA Single Reporting Platform (SRP)](https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp) - official platform page.
+- [Commission - CRA reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) - reporting timeline and the delegated act on CSIRTs withholding notifications (Delegated Regulation (EU) 2026/881).
 - [cyberresilienceact.eu - reporting](https://www.cyberresilienceact.eu/reporting.html) - independent explainer of the Article 14 reporting flow and timelines.
 
 ## Open Source and the CRA
