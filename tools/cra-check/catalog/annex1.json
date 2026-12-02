@@ -5,7 +5,7 @@
   "requirements": [
     {
       "id": "annex1-p1-known-vuln",
-      "ref": "Annex I Part I (1)",
+      "ref": "Annex I Part I (2)(a)",
       "title": "No known exploitable vulnerabilities at ship time",
       "cwe": ["CWE-1104", "CWE-1035"],
       "attacker_test": {

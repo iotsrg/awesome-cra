@@ -32,8 +32,8 @@ The CRA sets mandatory cybersecurity requirements for **products with digital el
 | Date | Milestone |
 |---|---|
 | 10 Dec 2024 | Regulation entered into force |
+| 11 Jun 2026 | Chapter IV (notification of conformity assessment bodies) applies |
 | 27 Jul 2026 | Commission published practical implementation guidance |
-| 11 Jun 2026 | Conformity assessment bodies notification provisions apply |
 | 11 Sep 2026 | Reporting obligations (Article 14) apply; ENISA Single Reporting Platform goes live |
 | 17 Nov 2026 | Commission guidance on applying the CRA published in the Official Journal (C/2026/6013) |
 | 11 Dec 2027 | Full application - all essential requirements, CE marking, conformity assessment; open-source steward reporting (Art 24(3)) applies |
@@ -53,9 +53,9 @@ The CRA sets mandatory cybersecurity requirements for **products with digital el
 
 ## Standards
 
-The Commission issued **Standardisation Request M/606**, accepted by CEN, CENELEC, and ETSI, covering **41 harmonised standards** targeted for delivery around Q3 2026. Applying a harmonised standard (once cited in the Official Journal) gives a presumption of conformity with the mapped Annex I requirements.
+The Commission issued **Standardisation Request M/606**, accepted by CEN, CENELEC, and ETSI, covering **41 harmonised standards** (15 horizontal, 26 vertical for important and critical products) with staggered deadlines from 2026 into 2027. Applying a harmonised standard (once cited in the Official Journal) gives a presumption of conformity with the mapped Annex I requirements.
 
-**Status (as of late 2026):** EN 40000-1-1 (vocabulary) and EN 40000-1-2 (principles) reached CEN-CENELEC formal approval around October 2026, with ratification scheduled for 2 November 2026. EN 40000-1-3 (vulnerability handling, Annex I Part II) remains a draft (prEN) with a shifted deadline. No CRA harmonised standard is yet cited in the Official Journal, so none yet gives a presumption of conformity; conformity must still be demonstrated against Annex I directly. Verify the current Official Journal citations before relying on any specific standard.
+**Status (as of late 2026):** EN 40000-1-1 (vocabulary) and EN 40000-1-2 (principles and risk management) were ratified by CEN-CENELEC on 2 November 2026 and are available from national standards bodies. Neither is expected to be cited in the Official Journal (EN 40000-1-2 has no Annex ZA), so they are reference documents, not a presumption of conformity. EN 40000-1-3 (vulnerability handling, Annex I Part II) remains a draft (prEN) with a shifted deadline. No CRA harmonised standard is yet cited in the Official Journal, so none yet gives a presumption of conformity; conformity must still be demonstrated against Annex I directly. Verify the current Official Journal citations before relying on any specific standard.
 
 - [CEN-CENELEC JTC 13](https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/cybersecurity-and-data-protection/) - the technical committee developing the horizontal **EN 40000 series** (WG9) mapped to CRA Annex I.
 - [Standardisation Request accepted (CEN-CENELEC news)](https://www.cencenelec.eu/news-events/news/2025/newsletter/ots-62-cra/) - announcement that CEN, CENELEC, and ETSI accepted M/606.
@@ -66,9 +66,11 @@ The Commission issued **Standardisation Request M/606**, accepted by CEN, CENELE
 The conformity route depends on the product's risk tier:
 
 - **Default** - most consumer IoT and software. Self-assessment (Module A).
-- **Important, Class I** (Annex III) - password managers, VPNs, browsers, routers, antivirus, physical/logical access control. Self-assessment allowed only if a harmonized standard is applied.
-- **Important, Class II** (Annex III) - hypervisors, firewalls, IDS/IPS, tamper-resistant microcontrollers, industrial routers. Third-party assessment required.
-- **Critical** (Annex IV) - HSMs, smart meter gateways, secure elements / smartcards. Third-party plus possible mandatory EU certification (EUCC).
+- **Important, Class I** (Annex III) - identity/access management incl. access-control readers, browsers, password managers, anti-malware, VPNs, network management, SIEM, boot managers, PKI software, network interfaces, operating systems, routers/modems/switches, MCUs/MPUs/ASICs/FPGAs with security functions, smart home assistants, smart home security products (locks, cameras, baby monitors, alarms), connected toys with social interaction or location tracking, health and child wearables. Module A only if harmonised standards, common specifications, or an EU certification scheme (at least "substantial") are applied in full.
+- **Important, Class II** (Annex III) - hypervisors and container runtimes, firewalls, IDS/IPS, tamper-resistant microprocessors and microcontrollers. Third-party assessment (or an EU certification scheme).
+- **Critical** (Annex IV) - hardware devices with security boxes (HSMs), smart meter gateways, smartcards and secure elements. EU certification where the Commission mandates it by delegated act; otherwise the Class II routes.
+
+Classification follows the product's core functionality, not the components it integrates. The technical descriptions are in Implementing Regulation (EU) 2025/2392. FOSS in Class I/II with public technical documentation may use Module A (Art 32(5)).
 
 ## Annex I Mapped to Engineering
 
@@ -76,24 +78,29 @@ The essential requirements, translated into things you can test and produce evid
 
 **Part I - Product security properties**
 
-| Requirement | Concrete failure mode a researcher can demonstrate |
-|---|---|
-| No known exploitable vulnerabilities at ship time | Bundled library with an unpatched public CVE (see [cra-sbom-gate](#tools-in-this-repo)) |
-| Secure by default configuration | Default/hardcoded credentials, open debug services |
-| Confidentiality (encryption in transit/at rest) | Cleartext protocol, interceptable traffic, plaintext secrets on flash |
-| Integrity of code and data | Unsigned firmware, no anti-rollback, mutable config |
-| Minimize attack surface | Exposed UART/JTAG, unnecessary open ports, debug endpoints |
-| Exploit mitigation | Missing ASLR/stack canaries/NX in shipped binaries |
-| Secure update mechanism | Firmware update without signature verification or downgrade protection |
+| Ref | Requirement | Concrete failure mode a researcher can demonstrate |
+|---|---|---|
+| (2)(a) | No known exploitable vulnerabilities at ship time | Bundled library with an unpatched public CVE |
+| (2)(b) | Secure by default configuration | Default/hardcoded credentials, open debug services |
+| (2)(c) | Vulnerabilities fixable by security updates | No update path, updates not separable from feature releases |
+| (2)(d) | Protection from unauthorised access | Unauthenticated admin API, auth bypass |
+| (2)(e) | Confidentiality (encryption in transit/at rest) | Cleartext protocol, plaintext secrets on flash |
+| (2)(f) | Integrity of data, commands, programs, config | Unsigned firmware, mutable config, no anti-rollback |
+| (2)(j) | Limit attack surfaces, incl. external interfaces | Exposed UART/JTAG, unnecessary open ports, debug endpoints |
+| (2)(k) | Exploitation mitigation | Missing ASLR/stack canaries/NX in shipped binaries |
+| (2)(l) | Security logging and monitoring | No record of auth or config changes |
+| (2)(m) | Secure data deletion | Factory reset leaves credentials or keys on flash |
 
 **Part II - Vulnerability handling**
 
 | Requirement | What it means in practice |
 |---|---|
-| Component inventory (SBOM) | Machine-readable SBOM, at least top-level dependencies |
-| CVD policy + reporting contact | Reachable security contact, published disclosure policy, `security.txt` |
-| Public disclosure of fixed vulns | Security advisories once a patch ships |
-| Secure update distribution | Signed updates, integrity verification |
+| (1) Component inventory (SBOM) | Machine-readable SBOM, at least top-level dependencies |
+| (4) Public disclosure of fixed vulns | Security advisories once a patch ships |
+| (5) CVD policy | Published coordinated disclosure policy |
+| (6) Reporting contact | Reachable address for vulnerability reports |
+| (7) Secure update distribution | Signed updates, integrity verification |
+| (8) Updates without delay, free of charge | Security fixes not paywalled |
 
 ## Conformity Assessment Routes
 
@@ -101,10 +108,10 @@ Which route a manufacturer may use depends on the product tier (see [Scope and C
 
 | Module | Name | When usable |
 |---|---|---|
-| **A** | Internal control (self-assessment) | Default products, and Class I products **if** a harmonised standard is fully applied |
-| **B + C** | EU-type examination + conformity to type | Class I without a harmonised standard, and Class II; requires a notified body |
+| **A** | Internal control (self-assessment) | Default products; Class I **if** harmonised standards, common specifications, or a certification scheme are fully applied |
+| **B + C** | EU-type examination + conformity to type | Class I otherwise, and Class II; notified body |
 | **H** | Full quality assurance | Alternative third-party route for Class I/II |
-| European cybersecurity certification | Under the Cybersecurity Act (e.g. EUCC) | Critical products (Annex IV), where mandated |
+| European cybersecurity certification | Under the Cybersecurity Act (e.g. EUCC), at least "substantial" | Optional for Class I/II; required for critical products where mandated by delegated act |
 
 Self-assessment is only available where explicitly permitted; higher tiers require a **notified body**.
 
@@ -141,7 +148,7 @@ Retention: for at least **10 years** after the product is placed on the market, 
 
 ## Coordinated Vulnerability Disclosure
 
-- [securitytxt.org](https://securitytxt.org/) - RFC 9116 `security.txt`, the reporting contact the CRA effectively mandates.
+- [securitytxt.org](https://securitytxt.org/) - RFC 9116 `security.txt`, a common way to publish the vulnerability contact required by Art 13(17) and Annex I Part II (6).
 - [disclose.io](https://disclose.io/) - open-source CVD policy templates and safe-harbor language.
 - [FIRST CVD guidelines](https://www.first.org/global/sigs/vulnerability-coordination/multiparty/) - multi-party coordination reference.
 
@@ -155,8 +162,8 @@ Retention: for at least **10 years** after the product is placed on the market, 
 
 Article 14 requires manufacturers to notify the relevant national CSIRT and ENISA (via a single platform) when they become aware of:
 
-- **Actively exploited vulnerability**: early warning within **24 hours**, notification within **72 hours**, final report within **14 days**.
-- **Severe incident**: early warning within **24 hours**, notification within **72 hours**, final report within **1 month**.
+- **Actively exploited vulnerability**: early warning within **24 hours**, notification within **72 hours**, final report within **14 days after a corrective or mitigating measure is available**.
+- **Severe incident**: early warning within **24 hours**, notification within **72 hours**, final report within **1 month** of the notification.
 
 The clock is the manufacturer's and starts on awareness - which a researcher's report can create.
 
@@ -192,8 +199,10 @@ Other curated CRA collections. This list differs by taking a **product-security 
 
 ## Tools in this Repo
 
+The maintained versions live in [iotsrg/cra-tools](https://github.com/iotsrg/cra-tools) (`cra` CLI and Claude Code skills). The copies below are the original standalone scripts.
+
 - [**cra-check**](tools/cra-check) - tests an extracted firmware root filesystem against **CRA Annex I** requirements, driven by a machine-readable catalog ([annex1.json](tools/cra-check/catalog/annex1.json)) that maps each requirement to an automated check, an offensive test procedure, and pass/fail evidence. Includes a stdlib `checksec` (NX/PIE/canary/RELRO), secrets, default-account, and insecure-service checks. Offline, deterministic, CI-gateable. This is the project's core artifact.
-- [**cra-sbom-gate**](tools/cra-sbom-gate) - a **known-vulnerability gate**, not a format validator. Takes a CycloneDX or SPDX SBOM, cross-checks every component against the OSV database, and flags known-vulnerable components as a violation of **Annex I Part I (1)** ("no known exploitable vulnerabilities at the time of placing on the market"). Deterministic, reproducible, evidence-producing. Pairs with format validators like [cra-sbom-cli](https://github.com/cra-compliance-lab/cra-sbom-cli), which check SBOM completeness rather than component vulnerabilities.
+- [**cra-sbom-gate**](tools/cra-sbom-gate) - a **known-vulnerability gate**, not a format validator. Takes a CycloneDX or SPDX SBOM, cross-checks every component against the OSV database, and flags known-vulnerable components as a violation of **Annex I Part I (2)(a)** ("no known exploitable vulnerabilities at the time of placing on the market"). Deterministic, reproducible, evidence-producing. Pairs with format validators like [cra-sbom-cli](https://github.com/cra-compliance-lab/cra-sbom-cli), which check SBOM completeness rather than component vulnerabilities.
 
 ## Contributing
 

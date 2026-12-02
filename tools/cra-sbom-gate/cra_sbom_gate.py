@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-cra-sbom-gate - CRA Annex I Part I (1) gate for SBOMs.
+cra-sbom-gate - CRA Annex I Part I (2)(a) gate for SBOMs.
 
 Takes a CycloneDX or SPDX SBOM (JSON), cross-checks every component against the
 OSV.dev vulnerability database, and flags known-vulnerable components as a
@@ -216,7 +216,7 @@ def build_sarif(report: Dict[str, Any]) -> Dict[str, Any]:
                 "message": {
                     "text": (
                         f"{f['component']}@{f['version']} has known vulnerabilities "
-                        f"({ids}) - violates CRA Annex I Part I (1)."
+                        f"({ids}) - violates CRA Annex I Part I (2)(a)."
                     )
                 },
                 "locations": [
@@ -244,7 +244,7 @@ def build_sarif(report: Dict[str, Any]) -> Dict[str, Any]:
                                 "id": rule_id,
                                 "name": "KnownExploitableVulnerability",
                                 "shortDescription": {
-                                    "text": "CRA Annex I Part I (1): no known exploitable vulnerabilities"
+                                    "text": "CRA Annex I Part I (2)(a): no known exploitable vulnerabilities"
                                 },
                                 "helpUri": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
                             }
@@ -259,14 +259,14 @@ def build_sarif(report: Dict[str, Any]) -> Dict[str, Any]:
 
 def human_summary(report: Dict[str, Any]) -> str:
     lines = []
-    lines.append("cra-sbom-gate - CRA Annex I Part I (1)")
+    lines.append("cra-sbom-gate - CRA Annex I Part I (2)(a)")
     lines.append(f"SBOM:              {report['sbom']}")
     lines.append(f"Components checked: {report['components_checked']}")
     lines.append(f"Vulnerable:         {report['components_vulnerable']}")
     lines.append(f"Verdict:            {report['verdict']}")
     if report["findings"]:
         lines.append("")
-        lines.append("Known-vulnerable components (Annex I Part I (1) violation):")
+        lines.append("Known-vulnerable components (Annex I Part I (2)(a) violation):")
         for f in report["findings"]:
             lines.append(f"  - {f['component']}@{f['version']}")
             for vid in f["vuln_ids"]:
@@ -283,7 +283,7 @@ def human_summary(report: Dict[str, Any]) -> str:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(
         prog="cra-sbom-gate",
-        description="Flag known-vulnerable SBOM components as a CRA Annex I Part I (1) violation.",
+        description="Flag known-vulnerable SBOM components as a CRA Annex I Part I (2)(a) violation.",
     )
     ap.add_argument("sbom", help="Path to a CycloneDX or SPDX SBOM in JSON")
     ap.add_argument("--output", help="Write JSON report to this path")

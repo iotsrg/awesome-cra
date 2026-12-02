@@ -8,7 +8,7 @@ The tool takes a CycloneDX or SPDX SBOM (JSON), cross-checks every component wit
 
 ## Why this and not a checklist
 
-Most "CRA compliance" output is a checklist. This produces **evidence**: a named component, a version, and the exact vulnerability IDs that make shipping it a breach of Annex I Part I (1). A vendor can reproduce it from the SBOM alone.
+Most "CRA compliance" output is a checklist. This produces **evidence**: a named component, a version, and the exact vulnerability IDs that make shipping it a breach of Annex I Part I (2)(a). A vendor can reproduce it from the SBOM alone.
 
 ## Requirements
 
@@ -80,13 +80,13 @@ python3 cra_sbom_gate.py sbom.json --enrich
 Running against the bundled `examples/sample-cyclonedx.json` with `--enrich`:
 
 ```
-cra-sbom-gate - CRA Annex I Part I (1)
+cra-sbom-gate - CRA Annex I Part I (2)(a)
 SBOM:              examples/sample-cyclonedx.json
 Components checked: 3
 Vulnerable:         1
 Verdict:            FAIL
 
-Known-vulnerable components (Annex I Part I (1) violation):
+Known-vulnerable components (Annex I Part I (2)(a) violation):
   - requests@2.19.0
       GHSA-x84v-xcm2-53pg - Insufficiently Protected Credentials in Requests
       PYSEC-2018-28 - The Requests package before 2.20.0 sends an HTTP Authorization header ...

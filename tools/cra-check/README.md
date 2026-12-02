@@ -32,7 +32,7 @@ python3 cra_check.py /path/to/rootfs --sbom sbom.json --output report.json
 | `default-accounts` | Part I (2)(b) | Empty/non-hashed passwords in `/etc/passwd`, `/etc/shadow` |
 | `insecure-services` | Part I (2)(j) | telnetd/ftpd/rshd present or autostarted |
 | `sbom-present` | Part II (1) | Confirms a machine-readable SBOM was supplied |
-| `known-vuln` | Part I (1) | SBOM components vs OSV (see `cra-sbom-gate`) |
+| `known-vuln` | Part I (2)(a) | SBOM components vs OSV (see `cra-sbom-gate`) |
 | _manual_ | Part I (2)(c), Part II (5) | Secure update, CVD contact - procedure only |
 
 The `elf-hardening` parser is a pure-stdlib checksec: NX from `PT_GNU_STACK`, PIE from `ET_DYN`+`PT_INTERP`, canary from `__stack_chk_fail`, full RELRO from `PT_GNU_RELRO`+`BIND_NOW`. Verified against `readelf`.
