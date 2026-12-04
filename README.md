@@ -136,6 +136,7 @@ Retention: for at least **10 years** after the product is placed on the market, 
 - [SPDX](https://spdx.dev/) - ISO-standard SBOM format.
 - [Dependency-Track](https://dependencytrack.org/) - continuous SBOM analysis platform.
 - [BSI TR-03183-2](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) - German technical guideline defining concrete SBOM content requirements, widely used as the practical baseline for CRA SBOMs.
+- [cra-tools](https://github.com/cradesk-ship-it/cra-tools) - browser-only SBOM field check against BSI TR-03183-2 (CycloneDX and SPDX 2.x JSON), plus a security.txt generator and an Article 14 deadline calculator; nothing is uploaded.
 - [cra-sbom-cli](https://github.com/cra-compliance-lab/cra-sbom-cli) - validates SBOM format/metadata completeness against CRA expectations and generates PDF reports. Complements [cra-sbom-gate](#tools-in-this-repo): quality validation vs. known-vulnerability gating.
 
 ## Vulnerability Data and Known-CVE Checking
