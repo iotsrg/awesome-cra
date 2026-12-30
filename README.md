@@ -137,6 +137,7 @@ Retention: for at least **10 years** after the product is placed on the market, 
 - [Dependency-Track](https://dependencytrack.org/) - continuous SBOM analysis platform.
 - [BSI TR-03183-2](https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html) - German technical guideline defining concrete SBOM content requirements, widely used as the practical baseline for CRA SBOMs.
 - [cra-sbom-cli](https://github.com/cra-compliance-lab/cra-sbom-cli) - validates SBOM format/metadata completeness against CRA expectations and generates PDF reports. Complements [cra-sbom-gate](#tools-in-this-repo): quality validation vs. known-vulnerability gating.
+- [EU Cyber Resilience Act SBOM Validator](https://cyberresilienceactdirectory.com/tools/sbom-validator) - Free browser-local checker for CycloneDX and SPDX SBOM files, including required fields, timestamps, component types and dependency references.
 
 ## Vulnerability Data and Known-CVE Checking
 
