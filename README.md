@@ -144,6 +144,7 @@ Retention: for at least **10 years** after the product is placed on the market, 
 - [OSV-Scanner](https://github.com/google/osv-scanner) - scan SBOMs and lockfiles against OSV.
 - [Grype](https://github.com/anchore/grype) - vulnerability scanner for SBOMs and container images.
 - [Trivy](https://github.com/aquasecurity/trivy) - broad scanner covering OS packages, dependencies, and IaC.
+- [Dependency Radar](https://github.com/phil-on1407/dependency-radar) - local-first SCA scanner for npm and Cargo lockfiles that maps each vulnerable dependency to the direct dependency that introduced it.
 - [NIST NVD](https://nvd.nist.gov/) - the US National Vulnerability Database, CVE enrichment source.
 
 ## Coordinated Vulnerability Disclosure
